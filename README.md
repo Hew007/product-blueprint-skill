@@ -49,7 +49,9 @@ mkdir -p ~/.agents/skills && cp -r /tmp/pb/product-blueprint ~/.agents/skills/
 
 装完后应该是 `<skills 目录>/product-blueprint/SKILL.md`。Cursor 为兼容也会读 `~/.claude/skills/` 和 `~/.codex/skills/`,装一份就够。
 
-> 说明:下面那份测试报告是在 Claude Code 上跑的。SKILL.md 本身不含任何客户端专有语法,但其他客户端我没有逐一实测——如果你在别的客户端上跑出了不一样的结果,欢迎开 issue 告诉我。
+> 已实测:**Claude Code**(全部 4 个用例)与 **Codex CLI**(用例 1,装在 `~/.agents/skills/`)。其余客户端未逐一实测——跑出不一样的结果欢迎开 issue。
+>
+> ⚠️ **中文/日文/韩文 Windows 上用 Codex 的话注意**:Codex 在 Windows 上是调 `powershell Get-Content` 读 SKILL.md 的,而 PowerShell 5.1 会按系统 ANSI 代码页解码无 BOM 文件,导致中文正文变成乱码(详见[报告 7.2 节](docs/test-report.md))。实测下来模型能读懂乱码、流程照常走完,但如果你想彻底避免,把本地那份 `SKILL.md` 转成 **UTF-8 with BOM** 即可。
 
 ## 使用
 

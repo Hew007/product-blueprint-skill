@@ -54,7 +54,9 @@ mkdir -p ~/.agents/skills && cp -r /tmp/pb/product-blueprint ~/.agents/skills/
 
 You should end up with `<skills dir>/product-blueprint/SKILL.md`. Cursor also reads `~/.claude/skills/` and `~/.codex/skills/` for compatibility, so one copy is enough.
 
-> Note: the test report below was produced on Claude Code. `SKILL.md` contains no client-specific syntax, but I have not individually tested the other clients — if you get different behaviour elsewhere, please open an issue.
+> Tested on **Claude Code** (all 4 cases) and **Codex CLI** (case 1, installed to `~/.agents/skills/`). Other clients have not been individually tested — if you get different behaviour, please open an issue.
+>
+> ⚠️ **Using Codex on a Windows machine whose ANSI codepage isn't UTF-8** (Chinese / Japanese / Korean locales): Codex reads `SKILL.md` by shelling out to `powershell Get-Content`, and PowerShell 5.1 decodes BOM-less files using the system ANSI codepage — which turns this skill's Chinese body into mojibake (see [report §7.2](docs/test-report.md), Chinese). In testing the model read through the mojibake and the run still passed all checks, but if you want to avoid it entirely, convert your local copy of `SKILL.md` to **UTF-8 with BOM**.
 
 ## Use
 
