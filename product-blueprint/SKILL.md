@@ -2,6 +2,9 @@
 name: product-blueprint
 description: Turn a raw product idea into a rigorous, decision-ready requirement analysis (PRD) using a 14-step blueprint. Use when the user has a new product/app/tool/feature idea and wants to validate it, analyze competitors, scope an MVP, or write a requirement doc. Triggers on phrases like "我有一个想法", "帮我做需求分析", "这个产品值不值得做", "写个PRD", "I have a product idea". Instructions are written in Chinese; always respond and write documents in the user's language.
 license: MIT
+metadata:
+  version: "1.0"
+  repository: https://github.com/Hew007/product-blueprint-skill
 ---
 
 # 产品需求分析蓝图(Product Blueprint)
@@ -92,4 +95,4 @@ license: MIT
 
 ## 复盘回写(让蓝图产生复利)
 
-产品(或功能)做完后,主动提醒用户复盘:哪些判断对了、哪些错了、当初想多/想少了什么。把结论追加到本 skill 所在目录的 `retrospective.md`(通常在 `~/.claude/skills/product-blueprint/`,没有该文件就创建;无法定位 skill 目录时,改放到产出文档同目录并告知用户)。如果教训是流程性的(某步该加检查、某步顺序不对),直接修改本 SKILL.md 对应步骤——**蓝图因此越用越准,这比任何现成模板都值钱。**
+产品(或功能)做完后,主动提醒用户复盘:哪些判断对了、哪些错了、当初想多/想少了什么。把结论追加到本 skill 所在目录的 `retrospective.md`(即 SKILL.md 的同级目录,视客户端而定,如 `~/.claude/skills/product-blueprint/`、`~/.agents/skills/product-blueprint/`;没有该文件就创建;无法定位 skill 目录时,改放到产出文档同目录并告知用户)。如果教训是流程性的(某步该加检查、某步顺序不对),直接修改本 SKILL.md 对应步骤——**蓝图因此越用越准,这比任何现成模板都值钱。**

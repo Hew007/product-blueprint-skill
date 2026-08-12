@@ -33,19 +33,28 @@ After    Retrospective write-back → the blueprint gets sharper every time you 
 
 ## Install
 
-**Claude Code** — drop the `product-blueprint/` folder into your skills directory:
+[Agent Skills](https://agentskills.io/) is an open standard supported by 40+ clients, and installing is the same everywhere: **drop the `product-blueprint/` folder into that client's skills directory**.
+
+| Client | User level (all projects) | Project level |
+|---|---|---|
+| Claude / Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| ChatGPT & Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Cursor | `~/.agents/skills/` or `~/.cursor/skills/` | `.agents/skills/` or `.cursor/skills/` |
+| GitHub Copilot / VS Code / Gemini CLI / Goose / Kiro / Roo Code / TRAE / Junie … | see the [client list](https://agentskills.io/clients) | |
 
 ```bash
-# User level (available in all projects)
-git clone https://github.com/Hew007/product-blueprint-skill.git /tmp/pb \
-  && cp -r /tmp/pb/product-blueprint ~/.claude/skills/
+git clone https://github.com/Hew007/product-blueprint-skill.git /tmp/pb
 
-# Or project level: <project>/.claude/skills/product-blueprint/
+# Claude / Claude Code
+mkdir -p ~/.claude/skills && cp -r /tmp/pb/product-blueprint ~/.claude/skills/
+
+# Codex / Cursor (~/.agents/skills is the cross-tool location)
+mkdir -p ~/.agents/skills && cp -r /tmp/pb/product-blueprint ~/.agents/skills/
 ```
 
-You should end up with `~/.claude/skills/product-blueprint/SKILL.md`.
+You should end up with `<skills dir>/product-blueprint/SKILL.md`. Cursor also reads `~/.claude/skills/` and `~/.codex/skills/` for compatibility, so one copy is enough.
 
-Any other tool that supports the [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) format works the same way.
+> Note: the test report below was produced on Claude Code. `SKILL.md` contains no client-specific syntax, but I have not individually tested the other clients — if you get different behaviour elsewhere, please open an issue.
 
 ## Use
 

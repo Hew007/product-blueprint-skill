@@ -28,19 +28,28 @@
 
 ## 安装
 
-**Claude Code**:把 `product-blueprint/` 文件夹放进 skills 目录即可。
+[Agent Skills](https://agentskills.io/) 是开放标准,40 多个客户端支持,装法都一样:**把 `product-blueprint/` 文件夹放进该客户端的 skills 目录**。
+
+| 客户端 | 个人级(所有项目可用) | 项目级 |
+|---|---|---|
+| Claude / Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| ChatGPT & Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Cursor | `~/.agents/skills/` 或 `~/.cursor/skills/` | `.agents/skills/` 或 `.cursor/skills/` |
+| GitHub Copilot / VS Code / Gemini CLI / Goose / Kiro / Roo Code / TRAE / Junie…… | 见[客户端列表](https://agentskills.io/clients) | |
 
 ```bash
-# 个人级(所有项目可用)
-git clone https://github.com/Hew007/product-blueprint-skill.git /tmp/pb \
-  && cp -r /tmp/pb/product-blueprint ~/.claude/skills/
+git clone https://github.com/Hew007/product-blueprint-skill.git /tmp/pb
 
-# 或项目级(仅当前项目):放到 <项目>/.claude/skills/product-blueprint/
+# Claude / Claude Code
+mkdir -p ~/.claude/skills && cp -r /tmp/pb/product-blueprint ~/.claude/skills/
+
+# Codex / Cursor(~/.agents/skills 是跨工具通用位置)
+mkdir -p ~/.agents/skills && cp -r /tmp/pb/product-blueprint ~/.agents/skills/
 ```
 
-装完后目录应该长这样:`~/.claude/skills/product-blueprint/SKILL.md`。
+装完后应该是 `<skills 目录>/product-blueprint/SKILL.md`。Cursor 为兼容也会读 `~/.claude/skills/` 和 `~/.codex/skills/`,装一份就够。
 
-其他支持 [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) 格式的工具同理。
+> 说明:下面那份测试报告是在 Claude Code 上跑的。SKILL.md 本身不含任何客户端专有语法,但其他客户端我没有逐一实测——如果你在别的客户端上跑出了不一样的结果,欢迎开 issue 告诉我。
 
 ## 使用
 
