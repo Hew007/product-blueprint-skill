@@ -88,7 +88,13 @@ An English-only session — the skill's own instructions are entirely in Chinese
 - All 10 screenshots: [`docs/screenshots.md`](docs/screenshots.md) (Chinese)
 - The test brief, if you want to re-run it yourself: [`test/TEST-PLAN.md`](test/TEST-PLAN.md) (Chinese)
 
-The test also caught this: **a one-line edit made to fix a minor defect caused the skill to claim it had written a file when nothing was on disk — reproduced 2/2**, and reverting fixed it instantly. The sentence "report the path after writing it" was being treated as an output script rather than an action requirement. Editing a prompt introduces bugs the same way editing code does, and needs regression testing the same way.
+But the real value of the test was catching a bug I introduced myself:
+
+![A one-line edit caused a regression](docs/images/11-fake-write-regression.png)
+
+A one-line edit made to fix a minor defect caused the skill to **claim it had written a file when nothing was on disk — reproduced 2/2**, and reverting fixed it instantly. The sentence "report the path after writing it" was being treated as an output script rather than an action requirement; the original phrasing led with the verb "create", which doesn't degrade into a talking point.
+
+**Editing a prompt introduces bugs the same way editing code does, and needs regression testing the same way.** Full evidence chain in [report §6.2](docs/test-report.md) (Chinese).
 
 ## Where it came from
 
