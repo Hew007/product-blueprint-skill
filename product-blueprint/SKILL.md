@@ -1,6 +1,7 @@
 ---
 name: product-blueprint
 description: Turn a raw product idea into a rigorous, decision-ready requirement analysis (PRD) using a 14-step blueprint. Use when the user has a new product/app/tool/feature idea and wants to validate it, analyze competitors, scope an MVP, or write a requirement doc. Triggers on phrases like "我有一个想法", "帮我做需求分析", "这个产品值不值得做", "写个PRD", "I have a product idea". Instructions are written in Chinese; always respond and write documents in the user's language.
+license: MIT
 ---
 
 # 产品需求分析蓝图(Product Blueprint)

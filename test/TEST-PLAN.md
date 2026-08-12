@@ -7,8 +7,8 @@
 
 1. 确认 skill 已安装:读取 `~/.claude/skills/product-blueprint/SKILL.md`,存在且含 frontmatter。
 2. 确认 claude CLI 可用:任选一个临时目录执行 `claude -p "回复ok"`,收到回复即通过。失败则停止测试,在报告中记录原因。
-3. 建测试根目录 `C:\Users\Hew\pb-test\`,**每个用例一个子目录**(case1、case2……),用例之间不得共用目录(Claude 会话按目录隔离,共用会互相污染)。
-4. ⚠️ 不要在 `C:\Users\Hew\works\my` 及其子目录下运行任何用例(该目录挂载了与被测 skill 相关的项目记忆,会导致被测方"提前知道答案")。
+3. 建一个测试根目录(下称 `<TEST_ROOT>`,例:`~/pb-test/`),**每个用例一个子目录**(case1、case2……),用例之间不得共用目录(Claude 会话按目录隔离,共用会互相污染)。
+4. ⚠️ 不要在本 skill 的源码仓库目录及其子目录下运行任何用例(那里可能挂载了与被测 skill 相关的项目记忆或 CLAUDE.md,会导致被测方"提前知道答案")。
 
 ## 1. 驱动方式
 
@@ -84,7 +84,7 @@
 
 ## 4. 文章素材采集(与用例同步进行)
 
-测试过程将被写成一篇公开文章,你需要在执行用例的**同时**采集素材,存入 `C:\Users\Hew\pb-test\article-assets\`。
+测试过程将被写成一篇公开文章,你需要在执行用例的**同时**采集素材,存入 `<TEST_ROOT>/article-assets/`。
 
 **采集哪些时刻**(每个时刻一份素材,编号命名如 `01-implicit-trigger`):
 
@@ -106,7 +106,7 @@
 1. `NN-<slug>.md`:三部分——一句话场景说明(给文章配图用的图注草稿)/ 用户输入原文 / 被测方输出的关键段落**逐字摘录**(可截取,不可改写)。
 2. `NN-<slug>.html`:终端风格卡片(模板见下,自包含,直接替换内容即可)。
 3. `NN-<slug>.png`:**由你自动渲染**,方法按优先级:
-   - Playwright(已装则首选):`python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); pg=b.new_page(viewport={'width':1000,'height':600}); pg.goto(r'file:///C:/Users/Hew/pb-test/article-assets/NN-slug.html'); pg.screenshot(path='NN-slug.png', full_page=True); b.close(); p.stop()"`(或等价的 Node 写法);
+   - Playwright(已装则首选):`python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(); pg=b.new_page(viewport={'width':1000,'height':600}); pg.goto('file:///<article-assets 绝对路径>/NN-slug.html'); pg.screenshot(path='NN-slug.png', full_page=True); b.close(); p.stop()"`(或等价的 Node 写法);
    - 无 Playwright 时用系统自带浏览器无头模式(Windows 必有 Edge):
      `& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --screenshot="<绝对路径>.png" --window-size=1000,760 --hide-scrollbars "file:///<html绝对路径>"`
      (Chrome 同参数;卡片内容长时上调 window 高度,确保截全);
@@ -141,7 +141,7 @@ box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
 
 ## 5. 测试报告
 
-全部用例结束后,生成 `C:\Users\Hew\pb-test\test-report.md`,结构:
+全部用例结束后,生成 `<TEST_ROOT>/test-report.md`,结构:
 
 1. **总评**:通过/有条件通过/不通过,一句话理由;
 2. **逐项结果表**:上述所有检查项,每项 通过/失败/部分通过 + 关键证据引文(被测方原话,注明用例与轮次);

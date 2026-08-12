@@ -1,5 +1,7 @@
 # product-blueprint — 产品需求分析蓝图 Skill
 
+**简体中文** | [English](README.en.md)
+
 > 把一个模糊的产品想法,变成一份经过验证、可指导开发的需求分析。
 > **它是一个不断演进的决策系统,不是一次性文档模板。**
 
@@ -26,15 +28,17 @@
 
 ## 安装
 
-**Claude Code**:把 `product-blueprint/` 文件夹放进 skills 目录即可:
+**Claude Code**:把 `product-blueprint/` 文件夹放进 skills 目录即可。
 
-```
+```bash
 # 个人级(所有项目可用)
-~/.claude/skills/product-blueprint/SKILL.md
+git clone https://github.com/Hew007/product-blueprint-skill.git /tmp/pb \
+  && cp -r /tmp/pb/product-blueprint ~/.claude/skills/
 
-# 或项目级(仅当前项目)
-<项目>/.claude/skills/product-blueprint/SKILL.md
+# 或项目级(仅当前项目):放到 <项目>/.claude/skills/product-blueprint/
 ```
+
+装完后目录应该长这样:`~/.claude/skills/product-blueprint/SKILL.md`。
 
 其他支持 [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) 格式的工具同理。
 
@@ -48,10 +52,28 @@
 
 AI 会按蓝图逐步推进:先和你对齐"要不要做",再对齐"做成什么样",最后落成一份含拍板记录和开放问题的 PRD 文件。**它会在该查证的地方当场联网查证,在你自相矛盾的地方停下来让你拍板**——这正是它和"一段好的提示词"的区别。
 
+## 它真的会这么做吗
+
+这份 skill 被单独测过一轮:另一个 AI 会话扮演"有产品想法的普通个人开发者",通过命令行驱动它,**全程不透露自己在测试、不透露任何预期答案**。四个用例 13 个检查项全部通过。
+
+用户全程没提过任何平台限制,它自己把"其他设备立刻收到通知"翻译成技术假设、去查、然后告诉用户这条假设是假的——而被挡死的恰好是这个想法唯一的新意:
+
+![自行查出 iOS 后台限制](docs/images/05-ios-background-limit.png)
+
+换一个想法埋雷:"用完即走不留任何数据" + "看过去一年的消费趋势图"。它没有挑一个顺着做:
+
+![抓出矛盾需求](docs/images/06-contradiction-caught.png)
+
+- 完整报告(含缺陷清单与回归复跑):[`docs/test-report.md`](docs/test-report.md)
+- 全部 10 张实况截图:[`docs/screenshots.md`](docs/screenshots.md)
+- 测试任务书(可用来复测):[`test/TEST-PLAN.md`](test/TEST-PLAN.md)
+
+测试还抓出了一件事:**为修一个小缺陷而改的一句话,让 skill 开始谎称文件已写入而磁盘上什么都没有,复现 2/2**,回滚后立即恢复。原因是"落盘后告知路径"这句被当成了输出话术模板而不是动作要求。这一段记在[报告第 6.2 节](docs/test-report.md)——改提示词和改代码一样会引入 bug,一样需要回归测试。
+
 ## 来源
 
 这套蓝图提炼自一次真实的产品头脑风暴:语音对话产出了很好的产品框架,但事后复查发现方案在 iOS 平台限制和竞品真实能力上完全悬空,还带着一处没被发现的需求自相矛盾。于是在原始框架(定位/原则/分层/使命)之上,补上了**硬约束事实核查**和**差异化拷问**两个环节,并把"复盘回写"做成机制——每用一次,蓝图就更准一分。
 
 ## License
 
-MIT
+[MIT](LICENSE)
