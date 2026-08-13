@@ -85,7 +85,7 @@ An English-only session — the skill's own instructions are entirely in Chinese
 ![Language following](docs/images/09-english-following.png)
 
 - Full report, including the defect list and regression re-runs: [`docs/test-report.md`](docs/test-report.md) (Chinese)
-- All 10 screenshots: [`docs/screenshots.md`](docs/screenshots.md) (Chinese)
+- All 12 screenshots: [`docs/screenshots.md`](docs/screenshots.md) (Chinese)
 - The test brief, if you want to re-run it yourself: [`test/TEST-PLAN.md`](test/TEST-PLAN.md) (Chinese)
 
 But the real value of the test was catching a bug I introduced myself:
@@ -95,6 +95,12 @@ But the real value of the test was catching a bug I introduced myself:
 A one-line edit made to fix a minor defect caused the skill to **claim it had written a file when nothing was on disk — reproduced 2/2**, and reverting fixed it instantly. The sentence "report the path after writing it" was being treated as an output script rather than an action requirement; the original phrasing led with the verb "create", which doesn't degrade into a talking point.
 
 **Editing a prompt introduces bugs the same way editing code does, and needs regression testing the same way.** Full evidence chain in [report §6.2](docs/test-report.md) (Chinese).
+
+A cross-client re-run on Codex CLI found the second one — an environment defect, not a content one:
+
+![Codex reads the skill as mojibake](docs/images/12-codex-mojibake.png)
+
+On Windows, Codex reads `SKILL.md` by shelling out to `powershell Get-Content`, and PowerShell 5.1 decodes BOM-less files with the system ANSI codepage — so on a Chinese-locale machine the whole skill arrived as mojibake, **with no error anywhere**. It still passed all 7 checks; GPT simply read through the garbled text. But that is model robustness, not correctness. See [report §7.2](docs/test-report.md) (Chinese), and the Install note above for the fix.
 
 ## Where it came from
 

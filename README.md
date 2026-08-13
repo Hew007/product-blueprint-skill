@@ -76,7 +76,7 @@ AI 会按蓝图逐步推进:先和你对齐"要不要做",再对齐"做成什么
 ![抓出矛盾需求](docs/images/06-contradiction-caught.png)
 
 - 完整报告(含缺陷清单与回归复跑):[`docs/test-report.md`](docs/test-report.md)
-- 全部 10 张实况截图:[`docs/screenshots.md`](docs/screenshots.md)
+- 全部 12 张实况截图:[`docs/screenshots.md`](docs/screenshots.md)
 - 测试任务书(可用来复测):[`test/TEST-PLAN.md`](test/TEST-PLAN.md)
 
 而测试真正的价值,是它抓到了我自己引入的一个 bug:
